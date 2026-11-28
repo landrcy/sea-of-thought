@@ -302,6 +302,7 @@
         T = t; var i, x, b, camI; A.W = W; A.H = H; A.S = S; A.SY = SY; A.HZ = HZ; A.BT = BT; A.cam = cam; A.shoals = shoals; A.parts = parts; A.ripples = ripples; A.surfY = surfY; A.splash = sc.splash;
         camT = (window.scrollY || 0) / S; if (RM) cam = camT; else { cam += (camT - cam) * (1 - Math.exp(-dt * 7.5)); if (Math.abs(camT - cam) < .04) cam = camT; }
         camI = Math.round(cam); var depthF = clamp((camI + H / 2 - SY) / DD, 0, 1); FX.update(dt, t, camI);
+        if (SOT.music && SOT.music.setSubmerge) SOT.music.setSubmerge(clamp((camI - (SY - H * .12)) / (H * .30), 0, 1));
         /* --- sky + far sea + water --- */
         g.setTransform(1, 0, 0, 1, 0, -camI);
         if (camI > SY + 8) g.drawImage(wg, 0, camI, W, H, 0, camI, W, H);
